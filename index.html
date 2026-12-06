@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Books | Textbook Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Campus Books</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Store</a>
+            <a href="#books">Textbooks</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow">YOUR CAMPUS BOOKSTORE</p>
+        <h1>Your next semester<br>starts here.</h1>
+        <p>Find the books you need for class, at prices that make sense.</p>
+        <a href="#books" class="button">Browse Textbooks</a>
+    </section>
+
+    <main class="container">
+        <section id="books">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE COURSE-READY COLLECTION</p>
+                    <h2>Find your next textbook</h2>
+                </div>
+                <p>Thoughtful picks for the semester ahead.</p>
+            </div>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search by textbook title or subject..."
+                aria-label="Search textbooks by title, subject, or author"
+            >
+
+            <div id="book-list" class="book-grid"></div>
+        </section>
+
+        <section id="cart" class="cart-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">READY WHEN YOU ARE</p>
+                    <h2>Your shopping cart</h2>
+                </div>
+            </div>
+            <div id="cart-items"></div>
+            <div id="cart-total" class="cart-total"></div>
+            <a href="checkout.html" class="button" id="checkout-button" hidden>
+                Proceed to Checkout
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Campus Books &copy; 2026 | Student Textbook Store</p>
+        <p>Demo website. No real purchases or payments are processed.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

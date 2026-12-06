@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Campus Books</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Campus Books</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Back to Store</a>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+        <p class="eyebrow">CAMPUS BOOKS CHECKOUT</p>
+        <h1>Complete your order</h1>
+        <p class="checkout-intro">Just a few details and your course materials are ready.</p>
+
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <ul id="checkout-items" class="order-items"></ul>
+            <h3 id="checkout-total"></h3>
+        </div>
+
+        <form id="checkout-form">
+            <h2>Customer Information</h2>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address" autocomplete="street-address" rows="3" minlength="5" maxlength="300" required></textarea>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" required>
+
+            <p class="payment-note"><strong>Payment:</strong> No payment required. This is a simulated order.</p>
+
+            <button type="submit" class="button">
+                Place Order
+            </button>
+        </form>
+
+        <section id="empty-cart" class="empty-cart" hidden>
+            <h2>Your cart is empty</h2>
+            <p>Add your course textbooks before placing an order.</p>
+            <a href="index.html#books" class="button">Browse Textbooks</a>
+        </section>
+
+        <section id="confirmation" class="confirmation" aria-live="polite" hidden>
+            <span class="confirmation-mark" aria-hidden="true">OK</span>
+            <p class="eyebrow">ORDER CONFIRMED</p>
+            <h2>Thank you, <span id="confirmation-name"></span>.</h2>
+            <p>Your simulated order is confirmed. No payment was collected.</p>
+            <div class="confirmation-details">
+                <p id="order-number"></p>
+                <p id="confirmation-date"></p>
+                <p id="confirmation-email"></p>
+            </div>
+            <h3>Items in your order</h3>
+            <ul id="confirmation-items" class="order-items"></ul>
+            <p id="confirmation-total" class="confirmation-total"></p>
+            <a href="index.html" class="button">Return to Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Campus Books &copy; 2026</p>
+        <p>Demo website. No real purchases or payments are processed.</p>
+    </footer>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

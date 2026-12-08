@@ -54,7 +54,11 @@ function displayBooks(searchText = "") {
     const bookList = document.getElementById("book-list");
 
     const filteredBooks = books.filter(book =>
-        (book.title + " " + book.subject + " " + book.author)
+        (
+            book.title + " " +
+            book.subject + " " +
+            book.author
+        )
             .toLowerCase()
             .includes(searchText.toLowerCase())
     );
@@ -62,34 +66,71 @@ function displayBooks(searchText = "") {
     bookList.innerHTML = "";
 
     if (filteredBooks.length === 0) {
-        bookList.innerHTML = "<p>No textbooks found.</p>";
+        bookList.innerHTML = `
+            <p class="no-results">
+                No textbooks found. Try another search.
+            </p>
+        `;
         return;
     }
 
     filteredBooks.forEach(book => {
         bookList.innerHTML += `
-            <div class="book-card">
+            <article class="book-card">
+
                 <div class="book-cover">
-                    <span class="book-cover__subject">${book.subject}</span>
-                    <span class="book-cover__title">${book.title}</span>
-                    <span class="book-cover__edition">CAMPUS EDITION</span>
+                    <span class="book-cover__subject">
+                        ${book.subject}
+                    </span>
+
+                    <span class="book-cover__title">
+                        ${book.title}
+                    </span>
+
+                    <span class="book-cover__edition">
+                        CAMPUS BOOKS COLLECTION
+                    </span>
                 </div>
-                <p class="book-subject">${book.subject}</p>
-                <h3>${book.title}</h3>
-                <p class="book-author">By ${book.author}</p>
-                <div class="book-card__purchase">
-                    <strong class="book-price">$${book.price.toFixed(2)}</strong>
-                    <button class="button" onclick="addToCart(${book.id})">
-                    Add to Cart
-                    </button>
+
+                <div class="book-info">
+
+                    <p class="book-subject">
+                        ${book.subject}
+                    </p>
+
+                    <h3>${book.title}</h3>
+
+                    <p class="book-author">
+                        By ${book.author}
+                    </p>
+
+                    <div class="book-card__purchase">
+
+                        <strong class="book-price">
+                            $${book.price.toFixed(2)}
+                        </strong>
+
+                        <button
+                            type="button"
+                            class="button"
+                            onclick="addToCart(${book.id})"
+                        >
+                            Add to Cart
+                        </button>
+
+                    </div>
+
                 </div>
-            </div>
+
+            </article>
         `;
     });
 }
 
 function addToCart(bookId) {
-    const existingItem = cart.find(item => item.id === bookId);
+    const existingItem = cart.find(
+        item => item.id === bookId
+    );
 
     if (existingItem) {
         existingItem.quantity++;
@@ -115,29 +156,40 @@ function displayCart() {
     let count = 0;
 
     cart.forEach(item => {
-        const book = books.find(book => book.id === item.id);
+        const book = books.find(
+            book => book.id === item.id
+        );
 
         if (!book) return;
 
         const subtotal = book.price * item.quantity;
+
         total += subtotal;
         count += item.quantity;
 
         cartItems.innerHTML += `
             <div class="cart-item">
+
                 <div>
                     <strong>${book.title}</strong>
                     <p>$${book.price.toFixed(2)} each</p>
                 </div>
 
-                <div class="quantity-control" aria-label="Quantity for ${book.title}">
+                <div
+                    class="quantity-control"
+                    aria-label="Quantity for ${book.title}"
+                >
+
                     <button
                         type="button"
                         class="quantity-button"
-                        aria-label="Decrease quantity of ${book.title}"
+                        aria-label="Decrease quantity"
                         onclick="changeQuantity(${item.id}, -1)"
                         ${item.quantity <= 1 ? "disabled" : ""}
-                    >&#8722;</button>
+                    >
+                        &#8722;
+                    </button>
+
                     <input
                         type="number"
                         min="1"
@@ -146,50 +198,74 @@ function displayCart() {
                         aria-label="Quantity of ${book.title}"
                         onchange="updateQuantity(${item.id}, this.value)"
                     >
+
                     <button
                         type="button"
                         class="quantity-button"
-                        aria-label="Increase quantity of ${book.title}"
+                        aria-label="Increase quantity"
                         onclick="changeQuantity(${item.id}, 1)"
                         ${item.quantity >= 99 ? "disabled" : ""}
-                    >&#43;</button>
+                    >
+                        &#43;
+                    </button>
+
                 </div>
 
                 <strong>$${subtotal.toFixed(2)}</strong>
 
-                <button class="remove-button"
-                    onclick="removeFromCart(${item.id})">
+                <button
+                    type="button"
+                    class="remove-button"
+                    onclick="removeFromCart(${item.id})"
+                >
                     Remove
                 </button>
+
             </div>
         `;
     });
 
     if (count === 0) {
-        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        cartItems.innerHTML = `
+            <p>Your cart is empty.</p>
+        `;
     }
 
-    cartTotal.textContent = "Total: $" + total.toFixed(2);
+    cartTotal.textContent =
+        "Total: $" + total.toFixed(2);
+
     cartCount.textContent = count;
 
-    document.getElementById("checkout-button").hidden = count === 0;
+    document.getElementById("checkout-button").hidden =
+        count === 0;
 }
 
 function changeQuantity(bookId, change) {
-    const item = cart.find(item => item.id === bookId);
+    const item = cart.find(
+        item => item.id === bookId
+    );
 
     if (!item) return;
 
-    updateQuantity(bookId, item.quantity + change);
+    updateQuantity(
+        bookId,
+        item.quantity + change
+    );
 }
 
 function updateQuantity(bookId, quantity) {
-    const item = cart.find(item => item.id === bookId);
+    const item = cart.find(
+        item => item.id === bookId
+    );
 
     if (!item) return;
 
     const parsedQuantity = Number.parseInt(quantity, 10);
-    const newQuantity = Math.max(1, Math.min(99, parsedQuantity || 1));
+
+    const newQuantity = Math.max(
+        1,
+        Math.min(99, parsedQuantity || 1)
+    );
 
     item.quantity = newQuantity;
 
@@ -198,15 +274,20 @@ function updateQuantity(bookId, quantity) {
 }
 
 function removeFromCart(bookId) {
-    cart = cart.filter(item => item.id !== bookId);
+    cart = cart.filter(
+        item => item.id !== bookId
+    );
 
     saveCart();
     displayCart();
 }
 
-document.getElementById("search").addEventListener("input", function() {
-    displayBooks(this.value);
-});
+document.getElementById("search").addEventListener(
+    "input",
+    function() {
+        displayBooks(this.value);
+    }
+);
 
 displayBooks();
 displayCart();

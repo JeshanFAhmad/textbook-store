@@ -4,66 +4,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Books | Textbook Store</title>
+
+    <meta name="description"
+        content="Campus Books makes finding your college textbooks easier. Browse course materials and get ready for your next semester.">
+
+    <title>Campus Books | Your Campus Bookstore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
     <header class="navbar">
-        <a href="index.html" class="logo">Campus Books</a>
+        <a href="index.html" class="logo">
+            <span class="brand-mark">CB</span>
+            <span>Campus Books</span>
+        </a>
+
         <nav aria-label="Main navigation">
-            <a href="index.html">Store</a>
+            <a href="index.html">Home</a>
             <a href="#books">Textbooks</a>
-            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+            <a href="#about">About</a>
+            <a href="#cart">
+                Cart (<span id="cart-count">0</span>)
+            </a>
         </nav>
     </header>
 
-    <section class="hero">
-        <p class="eyebrow">YOUR CAMPUS BOOKSTORE</p>
-        <h1>Your next semester<br>starts here.</h1>
-        <p>Find the books you need for class, at prices that make sense.</p>
-        <a href="#books" class="button">Browse Textbooks</a>
-    </section>
+    <main>
 
-    <main class="container">
-        <section id="books">
+        <section class="hero hero--editorial">
+
+            <div class="hero-content">
+                <p class="eyebrow">YOUR CAMPUS BOOKSTORE</p>
+
+                <h1>
+                    A better start
+                    to your next
+                    <span>semester.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Everything you need for the classroom,
+                    all in one place. Find your textbooks
+                    and make this semester count.
+                </p>
+
+                <a href="#books" class="button">
+                    Explore Textbooks
+                </a>
+
+                <p class="hero-note">
+                    Made for students. Built for campus life.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85"
+                    alt="Warm, welcoming university library filled with bookshelves"
+                >
+                <div class="image-caption">
+                    <span>THE STUDENT EXPERIENCE</span>
+                    <strong>Learn something new.</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="intro-strip">
+            <p>YOUR CLASSES</p>
+            <span></span>
+            <p>YOUR BOOKS</p>
+            <span></span>
+            <p>YOUR NEXT CHAPTER</p>
+        </section>
+
+        <section id="books" class="container books-section">
+
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">THE COURSE-READY COLLECTION</p>
-                    <h2>Find your next textbook</h2>
+                    <h2>Find your next textbook.</h2>
                 </div>
-                <p>Thoughtful picks for the semester ahead.</p>
+
+                <p>
+                    The materials you need to get
+                    through the semester.
+                </p>
             </div>
 
-            <input
-                type="text"
-                id="search"
-                placeholder="Search by textbook title or subject..."
-                aria-label="Search textbooks by title, subject, or author"
-            >
+            <div class="search-wrapper">
+                <span aria-hidden="true">⌕</span>
 
-            <div id="book-list" class="book-grid"></div>
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search textbooks, subjects, or authors..."
+                    aria-label="Search textbooks by title, subject, or author"
+                >
+            </div>
+
+            <div
+                id="book-list"
+                class="book-grid"
+                aria-live="polite"
+            ></div>
+
         </section>
 
-        <section id="cart" class="cart-section">
+        <section id="about" class="about-section">
+
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1000&q=85"
+                    alt="Students studying together in a university library"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="about-content">
+                <p class="eyebrow">MORE THAN JUST TEXTBOOKS</p>
+
+                <h2>
+                    Every semester
+                    starts with a
+                    <span>new chapter.</span>
+                </h2>
+
+                <p>
+                    College is full of new experiences,
+                    new challenges, and opportunities
+                    to learn. Campus Books helps make
+                    preparing for class a little easier.
+                </p>
+
+                <a href="#books" class="text-link">
+                    Find your course materials →
+                </a>
+            </div>
+
+        </section>
+
+        <section id="cart" class="cart-section container">
+
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">READY WHEN YOU ARE</p>
-                    <h2>Your shopping cart</h2>
+                    <h2>Your shopping cart.</h2>
                 </div>
             </div>
+
             <div id="cart-items"></div>
+
             <div id="cart-total" class="cart-total"></div>
-            <a href="checkout.html" class="button" id="checkout-button" hidden>
+
+            <a
+                href="checkout.html"
+                class="button"
+                id="checkout-button"
+                hidden
+            >
                 Proceed to Checkout
             </a>
+
         </section>
+
     </main>
 
     <footer>
-        <p>Campus Books &copy; 2026 | Student Textbook Store</p>
-        <p>Demo website. No real purchases or payments are processed.</p>
+        <a href="index.html" class="footer-logo">
+            Campus Books
+        </a>
+
+        <p>
+            Your campus bookstore. Your next chapter.
+        </p>
+
+        <p>
+            Campus Books &copy; 2026
+        </p>
+
+        <p class="footer-note">
+            Demo website. No real purchases or payments are processed.
+        </p>
     </footer>
 
     <script src="app.js"></script>
+
 </body>
 </html>
